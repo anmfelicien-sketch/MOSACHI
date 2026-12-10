@@ -1,0 +1,6 @@
+{
+  "appId": "com.mosachi.community",
+  "appName": "MOSACHI",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}
