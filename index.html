@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MOSACHI</title>
+<style>
+body{margin:0;background:#10131c;color:white;font-family:Arial}
+header{text-align:center;background:#20283a;padding:20px}
+h1,h2{color:#ff9900}
+nav{display:flex;overflow:auto;background:#20283a}
+nav button{padding:13px;background:#30394d;color:white;border:0}
+section{display:none;padding:15px}
+section.active{display:block}
+.card{background:#20283a;padding:18px;margin:12px 0;border-radius:12px}
+input,textarea,select{width:100%;padding:12px;margin:7px 0;box-sizing:border-box;background:#10131c;color:white;border:1px solid #555}
+.action{width:100%;padding:13px;background:#ff9900;border:0;border-radius:8px;font-weight:bold}
+</style>
+</head>
+<body>
+<header>
+<h1>🔥 MOSACHI</h1>
+<p>FREE FIRE COMMUNITY</p>
+</header>
+<nav>
+<button onclick="page('home')">Accueil</button>
+<button onclick="page('profile')">Profil</button>
+<button onclick="page('friends')">Amis</button>
+<button onclick="page('hud')">HUD</button>
+<button onclick="page('matches')">Matchs</button>
+<button onclick="page('community')">Communauté</button>
+<button onclick="page('admin')">Admin</button>
+</nav>
+
+<section id="home" class="active">
+<div class="card"><h2>Bienvenue sur MOSACHI 🔥</h2>
+<p>La communauté des joueurs Free Fire.</p>
+<p>Retrouve tes amis, partage tes réglages et progresse !</p></div>
+</section>
+
+<section id="profile">
+<div class="card"><h2>👤 Mon profil</h2>
+<input id="name" placeholder="Pseudo">
+<input id="uid" placeholder="UID Free Fire">
+<textarea id="desc" placeholder="Description"></textarea>
+<button class="action" onclick="save('profile')">Enregistrer</button>
+<div id="profileResult"></div></div>
+</section>
+
+<section id="friends">
+<div class="card"><h2>🔎 Recherche d'amis</h2>
+<input id="search" placeholder="UID du joueur">
+<button class="action" onclick="findFriend()">Rechercher</button>
+<div id="friendResult"></div></div>
+</section>
+
+<section id="hud">
+<div class="card"><h2>🎯 Partage HUD</h2>
+<input id="hudName" placeholder="Nom du HUD">
+<input id="sens" placeholder="Sensibilité">
+<textarea id="hudCode" placeholder="Description de ton HUD"></textarea>
+<button class="action" onclick="shareHud()">Partager</button>
+<div id="hudList"></div></div>
+<div class="card"><h2>📱 Réglages appareil</h2>
+<input id="device" placeholder="Ton téléphone">
+<textarea id="request" placeholder="Réglages souhaités"></textarea>
+<button class="action" onclick="alert('Demande enregistrée localement')">Envoyer</button></div>
+</section>
+
+<section id="matches">
+<div class="card"><h2>🎮 Suivi des matchs</h2>
+<input id="kills" type="number" placeholder="Nombre de kills">
+<select id="result"><option>Victoire</option><option>Top 3</option><option>Défaite</option></select>
+<textarea id="notes" placeholder="Difficultés rencontrées"></textarea>
+<button class="action" onclick="saveMatch()">Enregistrer le match</button>
+<div id="stats"></div><div id="advice"></div></div>
+</section>
+
+<section id="community">
+<div class="card"><h2>🌍 Communauté</h2>
+<textarea id="post" placeholder="Écris ton message..."></textarea>
+<button class="action" onclick="publish()">Publier</button>
+<div id="posts"></div></div>
+<div class="card"><h2>🏆 Stickers</h2>
+<p>🔥 🎯 👑 💀 🏆 ⚡</p></div>
+</section>
+
+<section id="admin">
+<div class="card"><h2>👑 Espace Admin</h2>
+<input id="adminUser" placeholder="Identifiant admin">
+<input id="adminPass" type="password" placeholder="Mot de passe">
+<button class="action" onclick="loginAdmin()">Connexion</button>
+<div id="adminResult"></div></div>
+</section>
+
+<script>
+function page(id){
+document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+}
+function save(){
+let p={name:name.value,uid:uid.value,desc:desc.value};
+localStorage.setItem('mosachiProfile',JSON.stringify(p));
+profileResult.innerHTML="Profil enregistré !";
+}
+function findFriend(){
+let q=search.value.trim();
+friendResult.innerHTML=q?"Recherche locale : "+q+"<br>La recherche globale nécessite un serveur MOSACHI.":"Entre un UID.";
+}
+function shareHud(){
+let h={name:hudName.value,sens:sens.value,code:hudCode.value};
+let a=JSON.parse(localStorage.getItem('mosachiHud')||'[]');
+a.push(h);localStorage.setItem('mosachiHud',JSON.stringify(a));
+showHud();
+}
+function showHud(){
+let a=JSON.parse(localStorage.getItem('mosachiHud')||'[]');
+hudList.innerHTML=a.map(h=>'<div class="card"><b>'+escapeHTML(h.name)+'</b><p>Sensibilité : '+escapeHTML(h.sens)+'</p><p>'+escapeHTML(h.code)+'</p></div>').join('');
+}
+function saveMatch(){
+let a=JSON.parse(localStorage.getItem('mosachiMatches')||'[]');
+a.push({kills:Number(kills.value),result:result.value,notes:notes.value});
+localStorage.setItem('mosachiMatches',JSON.stringify(a));
+let total=a.reduce((s,m)=>s+m.kills,0);
+stats.innerHTML="Matchs : "+a.length+" | Total kills : "+total;
+advice.innerHTML=total/a.length<3?"Conseil : entraîne ta précision et ton placement.":"Conseil : continue à travailler ton positionnement et tes stratégies.";
+}
+function publish(){
+let a=JSON.parse(localStorage.getItem('mosachiPosts')||'[]');
+a.unshift(post.value);localStorage.setItem('mosachiPosts',JSON.stringify(a));
+showPosts();post.value='';
+}
+function showPosts(){
+let a=JSON.parse(localStorage.getItem('mosachiPosts')||'[]');
+posts.innerHTML=a.map(p=>'<div class="card">'+escapeHTML(p)+'</div>').join('');
+}
+function loginAdmin(){
+if(adminUser.value==='MOSACHI' && adminPass.value==='MOSACHI2026'){
+adminResult.innerHTML="Bienvenue administrateur 👑";
+}else adminResult.innerHTML="Identifiants incorrects.";
+}
+function escapeHTML(s){
+return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+showHud();showPosts();
+</script>
+</body>
+</html>
