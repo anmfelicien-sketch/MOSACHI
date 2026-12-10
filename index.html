@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
 <meta name="theme-color" content="#090d18">
 <meta name="description" content="MOSACHI — communauté Free Fire : profils joueurs, conseils HUD et sensibilité, progression et tournois.">
 <title>MOSACHI — Free Fire Community</title>
@@ -24,11 +25,40 @@ form{display:grid;gap:11px}label{font-weight:700;font-size:13px;color:#cbd5e8}in
 #toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#21334c;padding:12px 17px;border-radius:12px;display:none;z-index:10;max-width:90%;box-shadow:0 8px 30px #0008}
 @media(max-width:700px){.stats,.cards{grid-template-columns:1fr 1fr}.nav{align-items:flex-start;flex-direction:column}nav{width:100%;overflow:auto;flex-wrap:nowrap}nav button{white-space:nowrap}.formgrid,.payment{grid-template-columns:1fr}.hero{padding:28px 19px}}
 @media(max-width:420px){.stats,.cards{grid-template-columns:1fr}}
+
+/* MOSACHI V2 — ambiances propres à chaque onglet */
+:root{--accent:#ff344f;--accent2:#ff8a24;--glow:rgba(255,52,79,.24)}
+body{transition:background .35s ease,color .25s ease;background:radial-gradient(ellipse at 85% 0%,var(--glow),transparent 38%),var(--bg)}
+.logo{display:flex;align-items:center;gap:9px;letter-spacing:2.5px}
+.logo-mark{width:36px;height:36px;display:grid;place-items:center;border-radius:11px;background:linear-gradient(145deg,#ff344f,#8b102b);box-shadow:0 0 22px rgba(255,52,79,.38);color:white;font-weight:1000;font-style:italic;font-size:22px;border:1px solid #ff8c9d}
+.logo span{color:var(--accent)}
+nav button{border:1px solid transparent;transition:all .22s ease}
+nav button:hover,nav button.active{color:var(--accent);background:color-mix(in srgb,var(--accent) 13%,transparent);border-color:color-mix(in srgb,var(--accent) 40%,transparent);box-shadow:0 0 18px var(--glow)}
+.hero{background:linear-gradient(115deg,color-mix(in srgb,var(--accent) 20%,#172943),#10192a 62%,color-mix(in srgb,var(--accent2) 16%,#151a28));border-color:color-mix(in srgb,var(--accent) 40%,#31425e);box-shadow:0 18px 55px #0004}
+.hero h1 span,.stat b{color:var(--accent)}
+.kicker,.tag{color:var(--accent)}
+.tag{background:color-mix(in srgb,var(--accent) 14%,transparent)}
+.primary{background:linear-gradient(100deg,var(--accent),var(--accent2));box-shadow:0 7px 22px var(--glow);color:#fff}
+.card,.stat,.sectionbox{transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+.card:hover,.stat:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--accent) 55%,var(--line));box-shadow:0 12px 28px var(--glow)}
+section{animation:tabIn .38s ease both}
+@keyframes tabIn{from{opacity:.35;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+body[data-theme="home"]{--accent:#ff344f;--accent2:#ff8a24;--glow:rgba(255,52,79,.24)}
+body[data-theme="players"]{--accent:#b18cff;--accent2:#ed7cff;--glow:rgba(177,140,255,.22)}
+body[data-theme="friends"]{--accent:#45e6a3;--accent2:#20b9c7;--glow:rgba(69,230,163,.20)}
+body[data-theme="hud"]{--accent:#35d6e8;--accent2:#397dff;--glow:rgba(53,214,232,.22)}
+body[data-theme="community"]{--accent:#a6e65b;--accent2:#27c99a;--glow:rgba(166,230,91,.18)}
+body[data-theme="services"]{--accent:#ffb84d;--accent2:#ff754e;--glow:rgba(255,184,77,.20)}
+body[data-theme="tournaments"]{--accent:#ffd45b;--accent2:#ff754e;--glow:rgba(255,212,91,.20)}
+body[data-theme="payments"]{--accent:#48d6a0;--accent2:#26a9c8;--glow:rgba(72,214,160,.18)}
+body[data-theme="admin"]{--accent:#ff647c;--accent2:#a78bfa;--glow:rgba(255,100,124,.20)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
 </style>
 </head>
 <body>
 <header><div class="nav">
-  <div class="logo">MO<span>SACHI</span></div>
+  <div class="logo"><span class="logo-mark" aria-hidden="true">M</span> MO<span>SACHI</span></div>
   <nav>
     <button class="active" onclick="go('accueil',this)">Accueil</button>
     <button onclick="go('joueurs',this)">Joueurs</button>
@@ -135,7 +165,7 @@ const $=id=>document.getElementById(id);
 const read=(k,d=[])=>{try{return JSON.parse(localStorage.getItem(k))||d}catch{return d}};
 const write=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
 function toast(msg){$('toast').textContent=msg;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2800)}
-function go(id,btn){document.querySelectorAll('main section').forEach(s=>s.classList.toggle('hidden',false));$(id).scrollIntoView({behavior:'smooth'});document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active')}
+function go(id,btn){document.querySelectorAll('main section').forEach(s=>s.classList.toggle('hidden',false));document.body.dataset.theme=({accueil:'home',joueurs:'players',amis:'friends',hud:'hud',communaute:'community',services:'services',tournois:'tournaments',paiement:'payments',admin:'admin'})[id]||'home';$(id).scrollIntoView({behavior:'smooth'});document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));if(!btn){const map={accueil:0,joueurs:1,amis:2,hud:3,communaute:4,services:5,tournois:6,paiement:7,admin:8};btn=document.querySelectorAll('nav button')[map[id]]}if(btn)btn.classList.add('active')}
 function order(service){$('service').value=service;go('paiement');toast('Complète la demande et confirme le tarif avec MOSACHI.')}
 $('profileForm').addEventListener('submit',e=>{e.preventDefault();const p={pseudo:$('pseudo').value.trim(),uid:$('uid').value.trim(),niveau:$('niveau').value,device:$('device').value,description:$('description').value};let a=read('mosachi_profiles');a=a.filter(x=>x.uid!==p.uid);a.push(p);write('mosachi_profiles',a);$('profileResult').classList.remove('hidden');$('profileResult').innerHTML='<p>Profil enregistré sur cet appareil pour <b>'+escapeHtml(p.pseudo)+'</b>.</p>';toast('Profil enregistré localement.');});
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -152,6 +182,6 @@ $('postForm').addEventListener('submit',e=>{e.preventDefault();const msg=$('post
 function renderFeed(){const a=read('mosachi_posts');$('communityFeed').innerHTML=a.length?a.map(p=>'<div class="paybox" style="margin-top:10px"><p>'+escapeHtml(p.message)+'</p><small class="muted">'+escapeHtml(p.date)+'</small></div>').join(''):'<p class="muted">Aucune publication pour le moment.</p>';}
 function renderAdmin(){let p=read('mosachi_payments');$('adminData').innerHTML=p.length?p.map((x,i)=>'<p><b>#'+(i+1)+' '+escapeHtml(x.buyer)+'</b> — '+escapeHtml(x.service)+' — '+escapeHtml(x.amount)+' FCFA<br>'+escapeHtml(x.method)+' · '+escapeHtml(x.status)+'<br><span class="muted">'+escapeHtml(x.date)+'</span></p>').join(''):'Aucune demande enregistrée sur cet appareil.'}
 function exportData(){const data={profiles:read('mosachi_profiles'),matches:read('mosachi_matches'),huds:read('mosachi_huds'),settings:read('mosachi_settings'),posts:read('mosachi_posts'),payments:read('mosachi_payments')};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='mosachi-data.json';a.click();URL.revokeObjectURL(a.href)}
-renderHud();renderFeed();
+document.body.dataset.theme="home";renderHud();renderFeed();
 </script>
 </body></html>
