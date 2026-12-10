@@ -1,149 +1,157 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MOSACHI</title>
+<meta name="theme-color" content="#090d18">
+<meta name="description" content="MOSACHI — communauté Free Fire : profils joueurs, conseils HUD et sensibilité, progression et tournois.">
+<title>MOSACHI — Free Fire Community</title>
 <style>
-body{margin:0;background:#10131c;color:white;font-family:Arial}
-header{text-align:center;background:#20283a;padding:20px}
-h1,h2{color:#ff9900}
-nav{display:flex;overflow:auto;background:#20283a}
-nav button{padding:13px;background:#30394d;color:white;border:0}
-section{display:none;padding:15px}
-section.active{display:block}
-.card{background:#20283a;padding:18px;margin:12px 0;border-radius:12px}
-input,textarea,select{width:100%;padding:12px;margin:7px 0;box-sizing:border-box;background:#10131c;color:white;border:1px solid #555}
-.action{width:100%;padding:13px;background:#ff9900;border:0;border-radius:8px;font-weight:bold}
+:root{--bg:#090d18;--panel:#111a2b;--panel2:#17243a;--text:#f4f7ff;--muted:#9aa9c2;--orange:#ff8a24;--cyan:#35d6e8;--line:#26344c;--green:#40d69a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0%,#182b49 0,transparent 34%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#090d18ed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{max-width:1100px;margin:auto;padding:13px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{font-weight:950;letter-spacing:2px;font-size:23px}.logo span{color:var(--orange)}
+nav{display:flex;gap:7px;flex-wrap:wrap}button,.btn{border:0;border-radius:11px;padding:10px 14px;background:var(--panel2);color:var(--text);font-weight:750;cursor:pointer;text-decoration:none}
+nav button{background:transparent;color:var(--muted);padding:8px 10px}nav button:hover,nav button.active{color:var(--orange);background:#ff8a2418}
+main{max-width:1100px;margin:auto;padding:24px 18px 70px}.hero{padding:38px 25px;border:1px solid #31425e;border-radius:24px;background:linear-gradient(115deg,#172943,#10192a 60%,#2a1b19);overflow:hidden;position:relative}
+.kicker{color:var(--cyan);font-weight:800;letter-spacing:2px;font-size:12px}.hero h1{font-size:clamp(34px,7vw,64px);line-height:1.02;margin:12px 0}.hero h1 span{color:var(--orange)}.hero p{color:#c0cbe0;max-width:600px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}.primary{background:linear-gradient(90deg,var(--orange),#ffb044);color:#171019}.outline{border:1px solid #52627e;background:transparent}
+.stats,.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:18px 0}.stat,.card,.sectionbox{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:17px}.stat b{display:block;font-size:23px;color:var(--orange)}.stat small,.muted{color:var(--muted)}
+section{margin-top:32px;scroll-margin-top:90px}.section-title{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:13px}.section-title h2{margin:0;font-size:24px}.section-title p{margin:3px 0 0;color:var(--muted)}
+.cards{grid-template-columns:repeat(3,1fr)}.card h3{margin:8px 0 4px}.emoji{font-size:28px}.price{font-weight:900;color:var(--green);font-size:20px}.card p{color:var(--muted);margin:5px 0 14px}.card button{width:100%;background:#22334e}
+form{display:grid;gap:11px}label{font-weight:700;font-size:13px;color:#cbd5e8}input,textarea,select{width:100%;padding:12px 13px;border-radius:10px;border:1px solid #34445e;background:#0b1322;color:var(--text);font:inherit}textarea{min-height:85px;resize:vertical}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.note{font-size:12px;color:var(--muted)}.payment{display:grid;grid-template-columns:1fr 1fr;gap:12px}.paybox{background:#0d1727;border:1px solid var(--line);border-radius:13px;padding:14px}.paybox strong{display:block;font-size:19px;letter-spacing:1px}.tag{display:inline-block;background:#35d6e81c;color:var(--cyan);border-radius:20px;padding:4px 9px;font-size:11px;font-weight:800}
+.admin{border-color:#7a5734}.hidden{display:none!important}footer{border-top:1px solid var(--line);padding:25px 18px;color:var(--muted);text-align:center}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#21334c;padding:12px 17px;border-radius:12px;display:none;z-index:10;max-width:90%;box-shadow:0 8px 30px #0008}
+@media(max-width:700px){.stats,.cards{grid-template-columns:1fr 1fr}.nav{align-items:flex-start;flex-direction:column}nav{width:100%;overflow:auto;flex-wrap:nowrap}nav button{white-space:nowrap}.formgrid,.payment{grid-template-columns:1fr}.hero{padding:28px 19px}}
+@media(max-width:420px){.stats,.cards{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<header>
-<h1>🔥 MOSACHI</h1>
-<p>FREE FIRE COMMUNITY</p>
-</header>
-<nav>
-<button onclick="page('home')">Accueil</button>
-<button onclick="page('profile')">Profil</button>
-<button onclick="page('friends')">Amis</button>
-<button onclick="page('hud')">HUD</button>
-<button onclick="page('matches')">Matchs</button>
-<button onclick="page('community')">Communauté</button>
-<button onclick="page('admin')">Admin</button>
-</nav>
+<header><div class="nav">
+  <div class="logo">MO<span>SACHI</span></div>
+  <nav>
+    <button class="active" onclick="go('accueil',this)">Accueil</button>
+    <button onclick="go('joueurs',this)">Joueurs</button>
+    <button onclick="go('amis',this)">Amis</button>
+    <button onclick="go('hud',this)">HUD & Sensi</button>
+    <button onclick="go('communaute',this)">Communauté</button>
+    <button onclick="go('services',this)">Services</button>
+    <button onclick="go('tournois',this)">Tournois</button>
+    <button onclick="go('paiement',this)">Paiement</button>
+    <button onclick="go('admin',this)">Admin</button>
+  </nav>
+</div></header>
+<main>
+<div class="sectionbox" role="note" style="margin-top:0;border-color:#7a5734"><strong>Version de démonstration :</strong> les profils, bilans et demandes restent enregistrés uniquement dans le navigateur de cet appareil. Ils ne sont pas partagés entre visiteurs et aucun paiement n’est traité automatiquement.</div>
+<section id="accueil" class="hero">
+  <div class="kicker">LA COMMUNAUTÉ FREE FIRE</div>
+  <h1>Joue mieux.<br><span>Progresse.</span> Brille.</h1>
+  <p>MOSACHI rassemble les joueurs Free Fire : profils, conseils, réglages, HUD, suivi de progression et tournois communautaires.</p>
+  <div class="actions"><button class="primary" onclick="go('joueurs')">Créer mon profil</button><button class="outline" onclick="go('services')">Découvrir les services</button></div>
+</section>
+<div class="stats">
+  <div class="stat"><b>PROFILS</b><small>Présente ton niveau et ton UID</small></div>
+  <div class="stat"><b>HUD & SENSI</b><small>Partage tes configurations</small></div>
+  <div class="stat"><b>TOURNOIS</b><small>Retrouve les événements</small></div>
+</div>
 
-<section id="home" class="active">
-<div class="card"><h2>Bienvenue sur MOSACHI 🔥</h2>
-<p>La communauté des joueurs Free Fire.</p>
-<p>Retrouve tes amis, partage tes réglages et progresse !</p></div>
+<section id="joueurs">
+ <div class="section-title"><div><h2>Profil joueur</h2><p>Crée une fiche et partage tes informations de jeu.</p></div><span class="tag">COMMUNAUTÉ</span></div>
+ <div class="sectionbox">
+  <form id="profileForm">
+   <div class="formgrid"><div><label for="pseudo">Pseudo</label><input id="pseudo" required placeholder="Ton pseudo Free Fire"></div><div><label for="uid">UID Free Fire</label><input id="uid" required inputmode="numeric" placeholder="Ton UID"></div></div>
+   <div class="formgrid"><div><label for="niveau">Niveau / rang</label><input id="niveau" placeholder="Ex. : niveau 55, Heroïque"></div><div><label for="device">Téléphone</label><input id="device" placeholder="Ex. : Samsung Galaxy"></div></div>
+   <div><label for="description">Description</label><textarea id="description" placeholder="Présente-toi aux autres joueurs..."></textarea></div>
+   <button class="primary" type="submit">Enregistrer mon profil</button>
+   <p class="note">Démo : les données sont enregistrées dans le navigateur de cet appareil. Une base de données sera nécessaire pour rendre les profils visibles à tous.</p>
+  </form>
+  <div id="profileResult" class="hidden"></div>
+ </div>
+ <div class="sectionbox" style="margin-top:12px">
+  <h3>Rechercher un joueur</h3><div class="formgrid"><input id="searchPlayer" placeholder="Pseudo ou UID"><button onclick="searchLocal()">Rechercher</button></div><div id="searchResult" class="muted"></div>
+ </div>
 </section>
 
-<section id="profile">
-<div class="card"><h2>👤 Mon profil</h2>
-<input id="name" placeholder="Pseudo">
-<input id="uid" placeholder="UID Free Fire">
-<textarea id="desc" placeholder="Description"></textarea>
-<button class="action" onclick="save('profile')">Enregistrer</button>
-<div id="profileResult"></div></div>
+<section id="amis">
+ <div class="section-title"><div><h2>Recherche d’amis</h2><p>Retrouve les profils enregistrés dans ce navigateur par pseudo ou UID.</p></div></div>
+ <div class="sectionbox"><div class="formgrid"><input id="friendQuery" placeholder="Pseudo ou UID Free Fire"><button type="button" onclick="searchFriends()">Rechercher</button></div><div id="friendResults" class="muted"></div><p class="note">La recherche entre tous les téléphones nécessite un serveur partagé ; cette version fonctionne localement.</p></div>
 </section>
-
-<section id="friends">
-<div class="card"><h2>🔎 Recherche d'amis</h2>
-<input id="search" placeholder="UID du joueur">
-<button class="action" onclick="findFriend()">Rechercher</button>
-<div id="friendResult"></div></div>
-</section>
-
 <section id="hud">
-<div class="card"><h2>🎯 Partage HUD</h2>
-<input id="hudName" placeholder="Nom du HUD">
-<input id="sens" placeholder="Sensibilité">
-<textarea id="hudCode" placeholder="Description de ton HUD"></textarea>
-<button class="action" onclick="shareHud()">Partager</button>
-<div id="hudList"></div></div>
-<div class="card"><h2>📱 Réglages appareil</h2>
-<input id="device" placeholder="Ton téléphone">
-<textarea id="request" placeholder="Réglages souhaités"></textarea>
-<button class="action" onclick="alert('Demande enregistrée localement')">Envoyer</button></div>
+ <div class="section-title"><div><h2>HUD & sensibilité</h2><p>Demande des réglages pour ton téléphone et partage ta configuration.</p></div></div>
+ <div class="sectionbox"><h3>Demander des réglages appareil</h3><form id="settingsForm"><div class="formgrid"><div><label>Modèle du téléphone</label><input id="settingsDevice" required placeholder="Ex. Samsung Galaxy A20"></div><div><label>Style de jeu</label><select id="playStyle"><option>Polyvalent</option><option>Rush / agressif</option><option>Sniper</option><option>Support</option></select></div></div><label>Ce que tu souhaites améliorer</label><textarea id="settingsGoal" placeholder="Ex. faire plus de tirs à la tête"></textarea><button class="primary">Enregistrer ma demande</button></form><div id="settingsResult" class="muted"></div></div>
+ <div class="sectionbox" style="margin-top:12px"><h3>Partager mon HUD</h3><form id="hudForm"><div class="formgrid"><div><label>Nom de la configuration</label><input id="hudTitle" required placeholder="Mon HUD 3 doigts"></div><div><label>Sensibilité générale</label><input id="hudSensitivity" placeholder="Ex. 95"></div></div><label>Description / code de partage</label><textarea id="hudDescription" placeholder="Décris les boutons, tailles et disposition..."></textarea><button class="primary">Publier mon HUD</button></form><div id="hudList"></div></div>
+</section>
+<section id="communaute">
+ <div class="section-title"><div><h2>Communauté MOSACHI</h2><p>Publie un message et utilise les stickers de la communauté.</p></div></div>
+ <div class="sectionbox"><h3>Stickers</h3><div class="actions" id="stickers"><button type="button" onclick="addSticker('🔥')">🔥</button><button type="button" onclick="addSticker('🎯')">🎯</button><button type="button" onclick="addSticker('👑')">👑</button><button type="button" onclick="addSticker('💀')">💀</button><button type="button" onclick="addSticker('🏆')">🏆</button><button type="button" onclick="addSticker('⚡')">⚡</button><button type="button" onclick="addSticker('💎')">💎</button></div><p class="note">Stickers emoji communautaires, non officiels et non affiliés à Garena.</p><form id="postForm"><label>Message</label><textarea id="postText" placeholder="Partage ton actualité avec les joueurs..."></textarea><button class="primary">Publier</button></form><div id="communityFeed"></div></div>
 </section>
 
-<section id="matches">
-<div class="card"><h2>🎮 Suivi des matchs</h2>
-<input id="kills" type="number" placeholder="Nombre de kills">
-<select id="result"><option>Victoire</option><option>Top 3</option><option>Défaite</option></select>
-<textarea id="notes" placeholder="Difficultés rencontrées"></textarea>
-<button class="action" onclick="saveMatch()">Enregistrer le match</button>
-<div id="stats"></div><div id="advice"></div></div>
+<section id="services">
+ <div class="section-title"><div><h2>Services MOSACHI</h2><p>Des services pour aider les joueurs à progresser.</p></div></div>
+ <div class="cards">
+  <div class="card"><div class="emoji">🎯</div><h3>Réglage sensibilité</h3><p>Conseils de sensibilité adaptés à ton appareil.</p><div class="price">À partir de 1 000 FCFA</div><button onclick="order('Conseil sensibilité')">Demander</button></div>
+  <div class="card"><div class="emoji">🕹️</div><h3>HUD personnalisé</h3><p>Conseils de disposition et partage de configuration.</p><div class="price">À partir de 1 000 FCFA</div><button onclick="order('Conseil HUD')">Demander</button></div>
+  <div class="card"><div class="emoji">📊</div><h3>Analyse de match</h3><p>Un bilan de tes points forts et axes d'amélioration.</p><div class="price">À partir de 1 500 FCFA</div><button onclick="order('Analyse de match')">Demander</button></div>
+ </div>
+ <div class="sectionbox"><h3>Suivi de progression</h3><p class="muted">Note tes résultats pour suivre tes progrès. Cette version est une maquette locale, sans connexion aux serveurs de Free Fire.</p>
+ <form id="matchForm"><div class="formgrid"><div><label>Matchs joués</label><input id="matches" type="number" min="0" required placeholder="Ex. 5"></div><div><label>Éliminations</label><input id="kills" type="number" min="0" required placeholder="Ex. 12"></div></div><label>Ce que tu veux améliorer</label><input id="improve" placeholder="Ex. précision, placement, stratégie"><button type="submit">Ajouter mon bilan</button></form><div id="matchResult" class="muted"></div></div>
 </section>
 
-<section id="community">
-<div class="card"><h2>🌍 Communauté</h2>
-<textarea id="post" placeholder="Écris ton message..."></textarea>
-<button class="action" onclick="publish()">Publier</button>
-<div id="posts"></div></div>
-<div class="card"><h2>🏆 Stickers</h2>
-<p>🔥 🎯 👑 💀 🏆 ⚡</p></div>
+<section id="tournois">
+ <div class="section-title"><div><h2>Tournois</h2><p>Les prochains événements seront annoncés ici.</p></div><span class="tag">BIENTÔT</span></div>
+ <div class="sectionbox"><h3>Inscription aux tournois</h3><p class="muted">Les dates, règles, frais éventuels et récompenses doivent être publiés clairement avant toute inscription. Aucun tournoi payant n'est ouvert dans cette démo.</p><button onclick="toast('Les inscriptions seront ouvertes après configuration des tournois.')">Être informé</button></div>
+</section>
+
+<section id="paiement">
+ <div class="section-title"><div><h2>Paiement des services</h2><p>Comptes indiqués par le propriétaire de MOSACHI.</p></div><span class="tag">CAMEROUN</span></div>
+ <div class="sectionbox">
+  <div class="payment">
+   <div class="paybox"><span class="muted">ORANGE MONEY</span><strong>658 530 343</strong></div>
+   <div class="paybox"><span class="muted">MTN MOBILE MONEY</span><strong>681 836 511</strong></div>
+  </div>
+  <p class="note">Avant de payer, confirme le montant et le service avec l'administrateur. Ne communique jamais ton code PIN ou OTP. Cette page n'effectue pas de paiement et ne vérifie pas automatiquement les transferts. Les demandes restent sur l'appareil utilisé.</p>
+  <form id="paymentForm">
+   <div class="formgrid"><div><label>Ton pseudo</label><input id="buyer" required placeholder="Pseudo joueur"></div><div><label>Service demandé</label><select id="service"><option>Conseil sensibilité</option><option>Conseil HUD</option><option>Analyse de match</option><option>Autre</option></select></div></div>
+   <div class="formgrid"><div><label>Montant annoncé (FCFA)</label><input id="amount" type="number" min="1" required placeholder="Ex. 1000"></div><div><label>Moyen utilisé</label><select id="method"><option>Orange Money</option><option>MTN Mobile Money</option></select></div></div>
+   <label>Référence de transaction (facultatif)</label><input id="reference" placeholder="Référence du transfert, sans code secret">
+   <button class="primary" type="submit">Préparer ma demande de vérification</button>
+  </form><div id="paymentResult" class="muted"></div>
+ </div>
 </section>
 
 <section id="admin">
-<div class="card"><h2>👑 Espace Admin</h2>
-<input id="adminUser" placeholder="Identifiant admin">
-<input id="adminPass" type="password" placeholder="Mot de passe">
-<button class="action" onclick="loginAdmin()">Connexion</button>
-<div id="adminResult"></div></div>
+ <div class="section-title"><div><h2>Espace administrateur (démo)</h2><p>Consultation des demandes enregistrées sur cet appareil uniquement.</p></div><span class="tag">ADMIN</span></div>
+ <div class="sectionbox admin">
+  <p class="note">Attention : cet espace n’est pas sécurisé et ne reçoit pas les demandes des autres visiteurs. Ne l’utilise pas pour gérer de vrais paiements ou des données privées.</p>
+  <button type="button" onclick="$('adminPanel').classList.toggle('hidden');renderAdmin()">Afficher / masquer les données locales</button>
+  <div id="adminPanel" class="hidden"><h3>Demandes enregistrées sur cet appareil</h3><div id="adminData"></div><button onclick="exportData()">Exporter les données JSON</button></div>
+ </div>
 </section>
-
+</main>
+<footer>© 2026 MOSACHI — Communauté de joueurs Free Fire. Fan project non affilié à Garena.</footer>
+<div id="toast" role="status"></div>
 <script>
-function page(id){
-document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
-document.getElementById(id).classList.add('active');
-}
-function save(){
-let p={name:name.value,uid:uid.value,desc:desc.value};
-localStorage.setItem('mosachiProfile',JSON.stringify(p));
-profileResult.innerHTML="Profil enregistré !";
-}
-function findFriend(){
-let q=search.value.trim();
-friendResult.innerHTML=q?"Recherche locale : "+q+"<br>La recherche globale nécessite un serveur MOSACHI.":"Entre un UID.";
-}
-function shareHud(){
-let h={name:hudName.value,sens:sens.value,code:hudCode.value};
-let a=JSON.parse(localStorage.getItem('mosachiHud')||'[]');
-a.push(h);localStorage.setItem('mosachiHud',JSON.stringify(a));
-showHud();
-}
-function showHud(){
-let a=JSON.parse(localStorage.getItem('mosachiHud')||'[]');
-hudList.innerHTML=a.map(h=>'<div class="card"><b>'+escapeHTML(h.name)+'</b><p>Sensibilité : '+escapeHTML(h.sens)+'</p><p>'+escapeHTML(h.code)+'</p></div>').join('');
-}
-function saveMatch(){
-let a=JSON.parse(localStorage.getItem('mosachiMatches')||'[]');
-a.push({kills:Number(kills.value),result:result.value,notes:notes.value});
-localStorage.setItem('mosachiMatches',JSON.stringify(a));
-let total=a.reduce((s,m)=>s+m.kills,0);
-stats.innerHTML="Matchs : "+a.length+" | Total kills : "+total;
-advice.innerHTML=total/a.length<3?"Conseil : entraîne ta précision et ton placement.":"Conseil : continue à travailler ton positionnement et tes stratégies.";
-}
-function publish(){
-let a=JSON.parse(localStorage.getItem('mosachiPosts')||'[]');
-a.unshift(post.value);localStorage.setItem('mosachiPosts',JSON.stringify(a));
-showPosts();post.value='';
-}
-function showPosts(){
-let a=JSON.parse(localStorage.getItem('mosachiPosts')||'[]');
-posts.innerHTML=a.map(p=>'<div class="card">'+escapeHTML(p)+'</div>').join('');
-}
-function loginAdmin(){
-if(adminUser.value==='MOSACHI' && adminPass.value==='MOSACHI2026'){
-adminResult.innerHTML="Bienvenue administrateur 👑";
-}else adminResult.innerHTML="Identifiants incorrects.";
-}
-function escapeHTML(s){
-return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-}
-showHud();showPosts();
+const $=id=>document.getElementById(id);
+const read=(k,d=[])=>{try{return JSON.parse(localStorage.getItem(k))||d}catch{return d}};
+const write=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+function toast(msg){$('toast').textContent=msg;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2800)}
+function go(id,btn){document.querySelectorAll('main section').forEach(s=>s.classList.toggle('hidden',false));$(id).scrollIntoView({behavior:'smooth'});document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active')}
+function order(service){$('service').value=service;go('paiement');toast('Complète la demande et confirme le tarif avec MOSACHI.')}
+$('profileForm').addEventListener('submit',e=>{e.preventDefault();const p={pseudo:$('pseudo').value.trim(),uid:$('uid').value.trim(),niveau:$('niveau').value,device:$('device').value,description:$('description').value};let a=read('mosachi_profiles');a=a.filter(x=>x.uid!==p.uid);a.push(p);write('mosachi_profiles',a);$('profileResult').classList.remove('hidden');$('profileResult').innerHTML='<p>Profil enregistré sur cet appareil pour <b>'+escapeHtml(p.pseudo)+'</b>.</p>';toast('Profil enregistré localement.');});
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function searchLocal(){const q=$('searchPlayer').value.toLowerCase().trim();const found=read('mosachi_profiles').filter(p=>p.pseudo.toLowerCase().includes(q)||p.uid.toLowerCase().includes(q));$('searchResult').innerHTML=found.length?found.map(p=>'<p><b>'+escapeHtml(p.pseudo)+'</b> — UID '+escapeHtml(p.uid)+'<br><span class="muted">'+escapeHtml(p.niveau)+' · '+escapeHtml(p.description)+'</span></p>').join(''):'Aucun profil trouvé sur cet appareil. La recherche publique nécessite une base de données en ligne.'}
+$('matchForm').addEventListener('submit',e=>{e.preventDefault();let a=read('mosachi_matches');a.push({matches:$('matches').value,kills:$('kills').value,improve:$('improve').value,date:new Date().toLocaleDateString('fr-FR')});write('mosachi_matches',a);const k=Number($('kills').value);const m=Number($('matches').value);let tip=k/m>=4?'Très bon rythme : travaille maintenant la rotation et la prise d’information.':k/m>=2?'Bon début : entraîne ta précision et évite les combats sans couverture.':'Priorité : vise mieux, utilise les couvertures et choisis tes combats. ';$('matchResult').textContent='Bilan ajouté sur cet appareil. Total des bilans : '+a.length+'. Conseil : '+tip;toast('Bilan enregistré.');});
+$('paymentForm').addEventListener('submit',e=>{e.preventDefault();const p={buyer:$('buyer').value,service:$('service').value,amount:$('amount').value,method:$('method').value,reference:$('reference').value,date:new Date().toLocaleString('fr-FR'),status:'À vérifier manuellement'};let a=read('mosachi_payments');a.push(p);write('mosachi_payments',a);$('paymentResult').textContent='Demande préparée sur cet appareil. Contacte l'administrateur pour faire vérifier le paiement.';toast('Demande enregistrée localement.');});
+
+function searchFriends(){const q=$('friendQuery').value.trim().toLowerCase();const found=read('mosachi_profiles').filter(p=>p.pseudo.toLowerCase().includes(q)||p.uid.toLowerCase().includes(q));$('friendResults').innerHTML=found.length?found.map(p=>'<div class="paybox"><b>'+escapeHtml(p.pseudo)+'</b><br>UID : '+escapeHtml(p.uid)+'<br>'+escapeHtml(p.niveau||'Rang non indiqué')+'<br>'+escapeHtml(p.description||'')+'</div>').join(''):'Aucun joueur trouvé dans les profils de cet appareil.';}
+$('settingsForm').addEventListener('submit',e=>{e.preventDefault();let a=read('mosachi_settings');a.push({device:$('settingsDevice').value,style:$('playStyle').value,goal:$('settingsGoal').value,date:new Date().toLocaleString('fr-FR')});write('mosachi_settings',a);$('settingsResult').textContent='Demande enregistrée localement. Un coach doit confirmer les réglages adaptés.';toast('Demande enregistrée.');});
+$('hudForm').addEventListener('submit',e=>{e.preventDefault();let a=read('mosachi_huds');a.unshift({title:$('hudTitle').value,sensitivity:$('hudSensitivity').value,description:$('hudDescription').value,date:new Date().toLocaleDateString('fr-FR')});write('mosachi_huds',a);renderHud();$('hudForm').reset();toast('HUD ajouté.');});
+function renderHud(){const a=read('mosachi_huds');$('hudList').innerHTML=a.length?a.map(h=>'<div class="paybox" style="margin-top:10px"><b>'+escapeHtml(h.title)+'</b><p>Sensibilité : '+escapeHtml(h.sensitivity||'Non précisée')+'</p><p>'+escapeHtml(h.description||'')+'</p><small class="muted">'+escapeHtml(h.date)+'</small></div>').join(''):'<p class="muted">Aucun HUD partagé pour le moment.</p>';}
+function addSticker(emoji){$('postText').value+=emoji+' ';$('postText').focus();}
+$('postForm').addEventListener('submit',e=>{e.preventDefault();const msg=$('postText').value.trim();if(!msg)return;let a=read('mosachi_posts');a.unshift({message:msg,date:new Date().toLocaleString('fr-FR')});write('mosachi_posts',a);renderFeed();$('postText').value='';toast('Publication enregistrée.');});
+function renderFeed(){const a=read('mosachi_posts');$('communityFeed').innerHTML=a.length?a.map(p=>'<div class="paybox" style="margin-top:10px"><p>'+escapeHtml(p.message)+'</p><small class="muted">'+escapeHtml(p.date)+'</small></div>').join(''):'<p class="muted">Aucune publication pour le moment.</p>';}
+function renderAdmin(){let p=read('mosachi_payments');$('adminData').innerHTML=p.length?p.map((x,i)=>'<p><b>#'+(i+1)+' '+escapeHtml(x.buyer)+'</b> — '+escapeHtml(x.service)+' — '+escapeHtml(x.amount)+' FCFA<br>'+escapeHtml(x.method)+' · '+escapeHtml(x.status)+'<br><span class="muted">'+escapeHtml(x.date)+'</span></p>').join(''):'Aucune demande enregistrée sur cet appareil.'}
+function exportData(){const data={profiles:read('mosachi_profiles'),matches:read('mosachi_matches'),huds:read('mosachi_huds'),settings:read('mosachi_settings'),posts:read('mosachi_posts'),payments:read('mosachi_payments')};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='mosachi-data.json';a.click();URL.revokeObjectURL(a.href)}
+renderHud();renderFeed();
 </script>
-</body>
-</html>
+</body></html>
