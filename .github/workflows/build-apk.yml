@@ -1,10 +1,11 @@
-name: Build FELICIEN CONNECT APK
+name: Build Android APKs
 
 on:
   push:
     branches: [main]
     paths:
       - 'felicien-connect/**'
+      - 'felicien-ram-boost/**'
       - 'settings.gradle'
       - 'build.gradle'
       - '.github/workflows/build-apk.yml'
@@ -28,12 +29,12 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
-      - name: Build FELICIEN CONNECT APK
-        run: gradle --no-daemon :felicien-connect:assembleDebug
-      - name: Upload APK
+      - name: Build FELICIEN RAM BOOST APK
+        run: gradle --no-daemon :felicien-ram-boost:assembleDebug
+      - name: Upload RAM BOOST APK
         uses: actions/upload-artifact@v4
         with:
-          name: FELICIEN-CONNECT-APK
-          path: felicien-connect/build/outputs/apk/debug/felicien-connect-debug.apk
+          name: FELICIEN-RAM-BOOST-APK
+          path: felicien-ram-boost/build/outputs/apk/debug/felicien-ram-boost-debug.apk
           if-no-files-found: error
           retention-days: 30
